@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# Kept out of this public repo on purpose
+skills/frank-plan/

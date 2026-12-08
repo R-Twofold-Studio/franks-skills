@@ -1,0 +1,12 @@
+{
+  "name": "franks-skills",
+  "description": "Frank's custom Claude skills",
+  "owner": { "name": "Frank (RemLin2025)" },
+  "plugins": [
+    {
+      "name": "franks-skills",
+      "source": "./",
+      "description": "Custom Claude skills made by Frank"
+    }
+  ]
+}

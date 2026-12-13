@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: habit-tracker-badge
+expected_outcome: |
+  The page is wired as a desktop app with a Mac-style window that respects the sidebar and top bar, a Dock badge showing habits left today, an app menu with New Habit, and a custom macOS-style icon.
+context:
+  scaffold_script: place-files.sh

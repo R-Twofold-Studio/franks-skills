@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- macOS-style icon template for a platform that shows the PNG as drawn.
+       Layout: 1024 canvas, 824 body at (100,100), continuous corner r=185.4 (22.5%).
+       Only edit: the two bg stops, and the FOREGROUND group. Keep the rest. -->
+  <defs>
+    <path id="body" d="M383.41,100 L640.59,100 C722.19,100 763,100 806.92,113.89 C854.88,131.34 892.66,169.12 910.11,217.08 C924,261 924,301.81 924,383.41 L924,640.59 C924,722.19 924,763 910.11,806.92 C892.66,854.88 854.88,892.66 806.92,910.11 C763,924 722.19,924 640.59,924 L383.41,924 C301.81,924 261,924 217.08,910.11 C169.12,892.66 131.34,854.88 113.89,806.92 C100,763 100,722.19 100,640.59 L100,383.41 C100,301.81 100,261 113.89,217.08 C131.34,169.12 169.12,131.34 217.08,113.89 C261,100 301.81,100 383.41,100 Z"/>
+    <clipPath id="clip"><use href="#body"/></clipPath>
+    <!-- drop shadow: black 50%, dy 12, blur 28 (sigma 14) -->
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- soft lift for the focal object only (optional, keep subtle) -->
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="6"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- BACKGROUND: one hue, lighter at top -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AA9FF"/>
+      <stop offset="1" stop-color="#1B5FD9"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".5" cy="0" r=".9">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- rim light: bright top edge, faint bottom bounce -->
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#drop)"><use href="#body" fill="url(#bg)"/></g>
+  <g clip-path="url(#clip)">
+    <use href="#body" fill="url(#sheen)"/>
+
+    <!-- FOREGROUND: one focal object, filled shapes, centered, inside ~x/y 230..794 -->
+    <g filter="url(#lift)">
+      <circle cx="512" cy="512" r="210" fill="#fff"/>
+    </g>
+
+    <!-- rim inside the clip, so width is doubled -->
+    <use href="#body" fill="none" stroke="url(#rim)" stroke-width="10"/>
+  </g>
+</svg>

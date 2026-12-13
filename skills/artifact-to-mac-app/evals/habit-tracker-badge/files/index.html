@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Daily Habits</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f7f5;color:#1d2b24;display:flex;min-height:100vh}
+aside{width:200px;background:#e6eee9;padding:16px}
+aside h2{font-size:13px;text-transform:uppercase;color:#5b6f64}
+.content{flex:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#fff;border-bottom:1px solid #dde6e0}
+.topbar h1{font-size:18px;margin:0}
+ul{list-style:none;padding:24px;margin:0}
+li{background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+li.done span{text-decoration:line-through;color:#8a9a91}
+button{font:inherit;border:0;border-radius:8px;padding:8px 14px;background:#2f9e6b;color:#fff;cursor:pointer}
+</style></head><body>
+<aside><h2>Lists</h2><div>Morning</div><div>Evening</div></aside>
+<div class="content"><div class="topbar"><h1>Today</h1><button id="add">New habit</button></div>
+<ul id="list"></ul><p id="left" style="padding:0 24px">0 left today</p></div>
+<script>
+const habits=JSON.parse(localStorage.getItem('h')||'[{"n":"Drink water","d":false},{"n":"Read 20 min","d":false},{"n":"Stretch","d":true}]');
+function render(){const ul=document.getElementById('list');ul.innerHTML='';habits.forEach((h,i)=>{const li=document.createElement('li');li.className=h.d?'done':'';const c=document.createElement('input');c.type='checkbox';c.checked=h.d;c.onchange=()=>{h.d=c.checked;save()};const s=document.createElement('span');s.textContent=h.n;li.append(c,s);ul.append(li)});document.getElementById('left').textContent=habits.filter(h=>!h.d).length+' left today'}
+function save(){try{localStorage.setItem('h',JSON.stringify(habits))}catch(e){}render()}
+document.getElementById('add').onclick=()=>{const n=prompt('Habit name');if(n){habits.push({n,d:false});save()}};
+render();
+</script></body></html>

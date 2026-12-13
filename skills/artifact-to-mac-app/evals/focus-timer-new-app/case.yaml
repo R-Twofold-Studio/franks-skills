@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: focus-timer-new-app
+expected_outcome: |
+  The page gains the desktop capability, an Install/Open button, Mac-style window options, an app menu, and a custom macOS-style squircle icon set with dock.setIcon; 2-3 icon concepts were compared first.
+context:
+  scaffold_script: place-files.sh

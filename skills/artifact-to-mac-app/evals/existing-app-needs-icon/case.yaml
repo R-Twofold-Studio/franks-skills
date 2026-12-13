@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: existing-app-needs-icon
+expected_outcome: |
+  The existing desktop setup is kept and only gaps are filled: a custom macOS-style icon passed to dock.setIcon, plus missing pieces like the Open-app state and window options, without redoing the existing install button or declaration.
+context:
+  scaffold_script: place-files.sh

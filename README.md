@@ -10,5 +10,6 @@ Custom [Claude](https://claude.com) skills I made, packaged as a plugin.
 | [interview-me](skills/interview-me/SKILL.md) | Interviews you one question at a time, then hands back a ready-to-paste prompt (job, why, guardrails, done means). Not made by me |
 | [response-styles](skills/response-styles/SKILL.md) | Lists, tunes, researches and A/B-compares how Claude answers in each scenario (explain, teach, fix, feedback...) and saves them as preferences |
 | [upload-skills](skills/upload-skills/SKILL.md) | Checks, commits and pushes changes to this repo. Set up for my Mac, so change the folder and remote to use it for yours |
+| [youtube-transcript](skills/youtube-transcript/SKILL.md) | Grabs a YouTube video's transcript in the built-in browser with one script instead of clicking around |
 
 To install, add `R-Twofold-Studio/franks-skills` as a marketplace on the Plugins page in Claude, then install `franks-skills` from it.

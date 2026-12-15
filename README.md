@@ -8,6 +8,7 @@ Custom [Claude](https://claude.com) skills I made, packaged as a plugin.
 | [clean-ponytail-board](skills/clean-ponytail-board/SKILL.md) | Cleans up the ponytail board in Claude Code: refiles misplaced sessions and merges renamed projects |
 | [detox](skills/detox/SKILL.md) | Audits a Claude setup (chats, memory, skills, connectors, scheduled tasks) and builds a checklist page; changes only what you tick. Not made by me |
 | [interview-me](skills/interview-me/SKILL.md) | Interviews you one question at a time, then hands back a ready-to-paste prompt (job, why, guardrails, done means). Not made by me |
+| [research-library](skills/research-library/SKILL.md) | Saves deep research as sourced, dated notes written for Claude to read, and looks them up before answering "what do pros do" or best-practice questions |
 | [response-styles](skills/response-styles/SKILL.md) | Lists, tunes, researches and A/B-compares how Claude answers in each scenario (explain, teach, fix, feedback...) and saves them as preferences |
 | [session-review](skills/session-review/SKILL.md) | Grades how well you used AI in a chat, Claude Code session or project: scores each message, the overall approach and token use, with exact fixes |
 | [upload-skills](skills/upload-skills/SKILL.md) | Checks, commits and pushes changes to this repo. Set up for my Mac, so change the folder and remote to use it for yours |

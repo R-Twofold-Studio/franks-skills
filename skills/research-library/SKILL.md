@@ -9,10 +9,10 @@ A folder of research notes written for Claude to read, not for a human. Each not
 
 ## Location
 
-`LIBRARY = ~/research-library/` (change this one line to move it)
+`LIBRARY = ~/Documents/Vault/research-library/` (inside Frank's Obsidian vault; change this one line to move it)
 
 ```
-~/research-library/
+~/Documents/Vault/research-library/
   INDEX.md              one line per note: the only file read on every lookup
   notes/<slug>.md       distilled note (what Claude reads)
   raw/<slug>-<date>.md  full original report, kept for re-checking

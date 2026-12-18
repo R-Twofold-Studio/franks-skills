@@ -11,7 +11,8 @@ Find out whether a skill can be made cheaper, faster or more accurate, without t
 
 - Read the whole skill: `SKILL.md` plus every file in `references/`, `scripts/` and `evals/`. A fix that ignores a reference file is a fix to a skill that doesn't exist.
 - Name the problem in one line. Use what the user said; if they gave none, look for evidence (their feedback in this chat, failing evals, steps that repeat or waste tool calls). If there is still no clear problem, ask one short question: "What bugs you about it: too slow, too expensive, or wrong results?"
-- Note how the skill runs today: roughly how many tool calls, sub-agents, paid API calls and questions to the user per run. This is the baseline every proposal is scored against.
+- Note how the skill runs today: roughly how many tool calls, sub-agents, paid API calls and questions to the user per run. This is the baseline every proposal is scored against. Measure it where you can (a real run, or the free commands the skill runs), and label any number you estimated.
+- The problem line names the problem, never a fix. "Small asks cost too much" is fine; "the breakdown should use one agent" already picks the winner.
 
 ## 2. Write the proposals
 
@@ -23,35 +24,50 @@ Default **3**; use the number the user gives.
 
 ## 3. Judge
 
-The judge must not be the writer. Spawn **one fresh-context sub-agent** (Agent tool, general-purpose). If no sub-agent tool exists, judge in a separate pass and say in the report that it was self-judged.
+The judge must not be the writer. Spawn **one fresh-context sub-agent** (Agent tool, general-purpose). If you are yourself a sub-agent without the Agent tool, stop before writing proposals and tell the session that started you to run skill-judge itself, since a self-judged verdict is weak. Only if no session can spawn sub-agents, judge in a separate pass and say in the report that it was self-judged.
 
-Give the judge:
-- The problem line and what the skill is for.
-- The **original and all proposals as anonymous options** (Option A, B, C, ...), shuffled so the original isn't always first, each as the full resulting skill text or a precise diff.
-- The rubric below. Not your reasoning or your favorite.
+Never give the judge your reasoning or your favorite. It works in two messages to the same sub-agent:
+
+**Step A: lock the tests.** First message: only the problem line, what the skill is for, the baseline counts, and the skill's existing evals (if any). The judge writes **2 test cases**, each an input prompt plus a pass/fail check anyone could apply to the output. At least one must hit the problem line. These tests are final before any option is shown.
+- If the skill has evals, **one test is an existing eval, word for word**, with its own grader. The writer of the proposals never picks or edits it.
+- Cost and speed checks are **relative to the original's run on the same test** (for example "at least 20% fewer tool calls than the original"), never absolute numbers. An absolute limit can be written to fit one option.
+- Save the tests to a file before any option exists.
+
+**Step B: score.** Second message (SendMessage to the same judge): the **original and all proposals as anonymous options** (Option A, B, C, ...), shuffled, each as the **full resulting skill text, never a diff** (the one option without a diff would give the original away), plus the rubric and section 4 word for word.
 
 Rubric, each scored 1-5 with one line of evidence:
 - **Cost**: tokens, sub-agents, paid API or generation calls per run. Fewer is better.
 - **Speed**: wall time, number of steps and tool round-trips, and questions that make the user wait.
 - **Accuracy**: does it produce the right result, follow its own rules, and avoid the failure modes the problem line names. New failure modes the change could add count against it.
 
-Accuracy breaks ties and outweighs a 1-point gain in cost or speed, unless the user said cost or speed matters most. If the skill has evals or a cheap test prompt, the judge may run the top two options once and use the real numbers over estimates; skip this if a run would cost real money.
+Paper scores only decide **which option gets tested**. They never decide the verdict.
 
-The judge returns: the score table, then one verdict.
+**Step C: test the leader.** You run the tests, not the judge, because a sub-agent often can't start its own sub-agents. Run the highest-scoring non-original option and the original on each locked test, **twice each**. A version passes a test only if both runs pass; one run is noise. Each run gets its own fresh sub-agent that sees only that version of the skill and the test input, and **describes, never performs**, any send, delete, publish or paid call. Give the outputs back to the judge shuffled as "Run 1, Run 2, ..." with no version labels. The judge grades each one against the pass/fail checks. If the leader fails the bar in section 4, test the next-highest option the same way. Test at most 2 challengers per verdict.
+
+If full runs are impossible (no sub-agent tool, or every run would spend real money or credits):
+- Still run for real **every part that is free**: the skill's own scripts and kit commands, eval fixtures, a measurement on the eval's input. Real numbers beat traces.
+- The judge traces each version step by step on each test and grades the traces.
+- **Save every trace, score table and real output to files**, and list them in the report. A trace nobody can reread is not evidence.
+- The verdict is **provisional**: the report says **"dry-run only"**, and the original stays in use until the leader passes one real run.
+
+The judge returns the score table, the test results (pass/fail per run), then one verdict by the rules in section 4.
 
 ## 4. Verdict
 
 Exactly one of:
-- **Keep original**: no option beats it clearly (at least 1 point total without losing accuracy). Change has a cost of its own, so a tie keeps the original.
-- **Select proposal X**: one option wins outright.
-- **Combine**: take named parts from named options, only if they don't conflict. Score the combination with the same rubric; it must beat every single option, or pick the best single one instead.
+- **Select proposal X**: only if X passes **every test the original passes**, and also does one of these:
+  - passes at least one test the original fails;
+  - or, when the problem line is cost or speed, passes the same tests with **at least 20% fewer tool calls or steps** across the tests.
+- **Keep original**: in every other case, however well an option scored on paper. Change has a cost of its own.
+- **Combine**: the judge may suggest this after Step B, naming parts from named options that don't conflict. You build the combined text. It goes through Step C as a challenger with the same bar, and must also beat every single option that passed.
 
-If the user asked for a jury, or the skill is high-stakes, run **3 judges** with differently shuffled orders and take the majority; report any dissent in one line.
+**Jury**: run **3 judges**, each its own fresh sub-agent with a differently shuffled order, when the user asks for a jury, or when the skill spends money, sends messages, or deletes or changes files. All three use the same locked tests (written by the first judge) and the same runs. Only the scoring and grading are repeated. Take the majority. If all three differ, keep the original. Report any dissent in one line.
+- A jury needs independent judges. If you can't spawn three separate sub-agents, skip the jury (three passes by one mind are one vote) and say so in the report.
 
 ## 5. Report
 
 Keep it short, in this order:
-1. Problem line.
+1. Problem line, and whether the verdict is **real-run** or **dry-run only (provisional)**, and **blind-judged** or **self-judged**.
 2. Proposals: one line each (strategy + main change).
 3. Score table: options x cost / speed / accuracy / total, with the original's real name revealed.
 4. Verdict and the one-line reason.

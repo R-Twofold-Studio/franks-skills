@@ -35,14 +35,26 @@ or where the person or the project's instructions say: `refs/` (the set), `work/
 
 ```
 What do they want?
+├── One piece, one crop or one effect ("is this halftone?", "what grain is this?", "what screen is it?"), even with
+│     "recreate it exactly"
+│     → THE SPOT CHECK: no set, no search, no agents (below)
 ├── To make pieces in it, now or later (the skill's main use): extract it, recreate it, a guide, "make my own", a new
 │     look for another skill to make
 │     → THE FULL RUN: all seven steps
 └── Only to know what it is: its name, its effects, why it works ("what's this style called", "break down this vibe")
-      → THE BREAKDOWN: steps 1 to 3, then the rules as what holds in at least 80% of the set, each with its number
-        (step 4, items 1 to 3), then `E check` and `E page`. No STYLE.md and no rounds. Mark the rules "measured,
+      → THE BREAKDOWN: steps 1 to 3 done by you alone, with no sub-agents: skip step 2's taggers, checkers and
+        critic's reading (they feed the rounds), tag the pieces yourself, and run one zoom and one probe per effect.
+        Search until the set has at least 8 pieces. Then the rules as what holds in at least 80% of the set, each
+        with its number (step 4, items 1 to 3), then `E check` and `E page`. No STYLE.md and no rounds. Mark the rules "measured,
         not tested", and end by offering the full run
 ```
+
+**The spot check.** On the piece or crop they gave: `E grid`, then `E zoom` at 6x to 8x where the effect is plainest,
+`E probe` on flat tone there (`edge`, `palette` or `ink` when the question is type or colour). Decide inside the
+effect's confusable group in [references/effects.md](references/effects.md), never by impression. Answer with the
+effect's key, what the crop shows, what you ruled out and by which number, and a recipe with numbers (strength,
+size or softness, where it sits). If their guess is wrong, say so first. End by offering the breakdown. Why: one
+effect is a measurement, and gathering a set for it costs an hour and answers nothing more.
 
 Why the split: the rounds cost the better part of an hour of agents, and only someone making pieces needs them. For them the
 rounds are the point, because they find the decisions nobody sees by looking: first copies that follow every written
@@ -88,14 +100,15 @@ look, never by reading one maker's posts.
 ```
 What did they give?
 ├── Pieces: files, posts, a board or a folder → those pieces. X posts: E fetch <post-url>... --out refs. Other
-│     sites: save the full-size files through a browser, or ask for them. A board or folder that mixes looks: keep
-│     only the pieces that share one look; split a mixed board into one set per look and ask which to do first
+│     sites: save the full-size files through a browser, or note the gap in LOG.md. A board or folder that mixes
+│     looks: keep only the pieces that share one look; split a mixed board into one set per look, do the largest
+│     first and list the others in the delivery
 ├── A creator or an account, to study their own look → the finished pieces on the account's main page, newest and
 │     most shared first, at most 30. Never its archive, replies or deleted posts
 ├── A website or an app → each distinct screen at 1440x900 and 390x844, and site.js's digest of each
 │     (references/looking.md, "Websites")
 ├── A video → a still at every cut (E frames <video> --scenes 0.3 --out refs/frames) and each shot's length
-└── One image, or only a look's name ("grainy gradient poster") → search for the look (below). A look with a
+└── One image, or only a look's name ("grainy gradient poster"), for a breakdown or a full run → search for the look (below). A look with a
       history (Swiss style, Bauhaus) takes its canonical pieces from museum collections first, each with its
       source, because a search returns today's copies of it
 ```
@@ -339,6 +352,9 @@ frozen guide that was judged.
 - **Never judge a round yourself in place of a critic or the person,** and never count a VOID critic.
 
 # Deliver
+
+The spot check: the effect's key and the recipe with numbers, what was ruled out and by which number, and one line
+offering the breakdown.
 
 The breakdown:
 1. Three lines: the look's name (and what else it's called), its essence in one sentence, and its 3 strongest rules.

@@ -251,6 +251,39 @@ def gemini_ask(video: dict, question: str | None, key: str, start: float | None,
 
 # ---------- main ----------
 
+def save_key(key: str, path: Path = CONFIG) -> None:
+    """Write GEMINI_API_KEY into the .env file, keeping every other line; owner-only permissions."""
+    lines = [l for l in (path.read_text().splitlines() if path.exists() else []) if not l.startswith('GEMINI_API_KEY=')]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, 'w') as f:
+        f.write('\n'.join(lines + [f'GEMINI_API_KEY={key}']) + '\n')
+    os.chmod(path, 0o600)
+
+
+def set_key() -> int:
+    """Ask for the key outside the chat (Mac popup, else hidden terminal prompt), test it, save it."""
+    prompt = 'Paste your Gemini API key (free at aistudio.google.com/apikey):'
+    if sys.platform == 'darwin' and shutil.which('osascript'):
+        r = run(['osascript', '-e', 'on run argv', '-e',
+                 'display dialog (item 1 of argv) default answer "" with hidden answer with title "watch"',
+                 '-e', 'return text returned of result', '-e', 'end run', prompt])
+        if r.returncode:
+            sys.exit('Cancelled; no key saved.')
+        key = r.stdout.strip()
+    elif sys.stdin.isatty():
+        import getpass
+        key = getpass.getpass(prompt + ' ').strip()
+    else:
+        sys.exit(f'No way to ask privately here. Run this yourself in a terminal:\n  python3 "{Path(__file__).resolve()}" --set-key')
+    if not key:
+        sys.exit('Empty key; nothing saved.')
+    _call('GET', f'{API}/v1beta/models?pageSize=1', key)  # exits with a redacted error if the key is bad
+    save_key(key)
+    print(f'Gemini key works and is saved to {CONFIG}.')
+    return 0
+
+
 def check() -> int:
     missing = [b for b in ('ffmpeg', 'ffprobe', 'yt-dlp') if not shutil.which(b)]
     print(json.dumps({'missing_binaries': missing, 'gemini_key_present': bool(gemini_key()),
@@ -271,9 +304,12 @@ def main(argv=None) -> int:
     ap.add_argument('--resolution', type=int, default=512)
     ap.add_argument('--out-dir')
     ap.add_argument('--check', action='store_true', help='print missing tools and whether a Gemini key is set')
+    ap.add_argument('--set-key', action='store_true', help='paste a Gemini key in a private popup; tests and saves it')
     a = ap.parse_args(argv)
     if a.check:
         return check()
+    if a.set_key:
+        return set_key()
     if not a.source:
         ap.error('give a URL or a local video path')
 
@@ -289,7 +325,7 @@ def main(argv=None) -> int:
 
     if engine == 'gemini':
         if not key:
-            sys.exit(f'No GEMINI_API_KEY. Get a free key at https://aistudio.google.com/apikey and put it in {CONFIG}.')
+            sys.exit('No GEMINI_API_KEY. Run watch.py --set-key to add one (free at https://aistudio.google.com/apikey).')
         if url and YOUTUBE.match(a.source):
             print(gemini_ask({'uri': a.source}, a.question, key, start, end))
             return 0

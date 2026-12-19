@@ -17,7 +17,14 @@ python3 "$SKILL_DIR/scripts/watch.py" --check
 ```
 
 - `missing_binaries`: ffmpeg/ffprobe are needed for the local engine, and yt-dlp for any URL that isn't a YouTube link sent to Gemini. On a Mac: `brew install ffmpeg yt-dlp`. Ask before installing.
-- `gemini_key_present` false: say once that a free key from https://aistudio.google.com/apikey lets Gemini watch the whole video, sound included. If Frank wants it, he pastes the key after `GEMINI_API_KEY=` in `~/.config/watch/.env`, or you write that line with a file-editing tool. Never print the key or put it in a shell command. Without a key, carry on with the local engine.
+- `gemini_key_present` false: say once that a free key from https://aistudio.google.com/apikey lets Gemini watch the whole video, sound included. If Frank wants it, run:
+
+  ```bash
+  python3 "$SKILL_DIR/scripts/watch.py" --set-key
+  ```
+
+  On a Mac a popup with a hidden text box appears: Frank pastes the key there, and the script tests it and saves it to `~/.config/watch/.env`. The key never goes through chat. Elsewhere it asks in the terminal; if there's no terminal, it prints a command for Frank to run himself. If he pastes the key in chat anyway, save it with a file-editing tool on the `GEMINI_API_KEY=` line, and never print it or put it in a shell command. Without a key, carry on with the local engine.
+- Frank can also run `--set-key` himself at any time to add or replace the key.
 
 ## 2. Run it
 

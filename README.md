@@ -22,11 +22,12 @@ Setup audits, finding and judging skills, prompts, response styles, research not
 
 ## franks-studio: making things and working with media
 
-Desktop apps, visual styles, and reading or watching videos.
+Project plans, desktop apps, visual styles, and reading or watching videos.
 
 | Skill | What it does |
 |---|---|
 | [artifact-to-mac-app](plugins/franks-studio/skills/artifact-to-mac-app/SKILL.md) | Turns a Claude artifact into an installable desktop app: install button, Mac-style window, menus, and a macOS-style icon (shows 2-3 concepts first) |
+| [frank-plan](plugins/franks-studio/skills/frank-plan/SKILL.md) | Turns a project idea into a build-ready plan you confirm first: MVP scope, stack pick with reasons, architecture, mockups, a one-command test plan, small milestones, and CLAUDE.md/SPEC/PLAN files for Claude Code |
 | [extract-aesthetic](plugins/franks-studio/skills/extract-aesthetic/SKILL.md) | Extracts a visual style from real examples and writes a guide to recreate it, tested with a cheap Contrast climb, a blind forced-choice Certify and a 3-minute check by you. A leaner fork of Charles's charles-extract-aesthetic |
 | [style-recipe](plugins/franks-studio/skills/style-recipe/SKILL.md) | Extracts a style from reference images, iterates on what you dislike, and saves the approved look to an Obsidian vault as a recipe an AI can reproduce |
 | [watch](plugins/franks-studio/skills/watch/SKILL.md) | Watches a video (URL or file) and answers with timestamps: Gemini watches it with a free key, or it pulls frames and captions for Claude. A leaner recreation of [bradautomates/claude-video](https://github.com/bradautomates/claude-video)'s watch skill (MIT) |

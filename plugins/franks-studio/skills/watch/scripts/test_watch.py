@@ -32,6 +32,16 @@ def test_local_clip_end_to_end(capsys):
     assert '[00:01] hello' in out and 'cue_000.jpg' in out and 'even_0001.jpg' in out
 
 
+def test_save_key_keeps_other_lines_and_is_private():
+    import os
+    f = Path(tempfile.mkdtemp()) / 'sub' / '.env'
+    watch.save_key('old', f)
+    f.write_text(f.read_text() + 'GROQ_API_KEY=g\n')
+    watch.save_key('new', f)
+    assert f.read_text().splitlines() == ['GROQ_API_KEY=g', 'GEMINI_API_KEY=new']
+    assert oct(os.stat(f).st_mode & 0o777) == '0o600'
+
+
 if __name__ == '__main__':
     test_time_helpers()
     test_vtt_drops_tags_and_rollup_repeats()

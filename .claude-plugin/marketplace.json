@@ -5,8 +5,13 @@
   "plugins": [
     {
       "name": "franks-skills",
-      "source": "./",
-      "description": "Custom Claude skills made by Frank"
+      "source": "./plugins/franks-skills",
+      "description": "Skills for running Claude itself: setup audits, finding and judging skills, prompts, response styles, research notes and publishing this repo"
+    },
+    {
+      "name": "franks-studio",
+      "source": "./plugins/franks-studio",
+      "description": "Skills for making things and working with media: desktop apps, visual styles, and reading or watching videos"
     }
   ]
 }

@@ -12,7 +12,7 @@ make new pieces in the look, tested round after round until blind critics can't 
 originals. It also tells you what the look is called and why it works.
 
 ```bash
-# part of the franks-skills plugin
+# part of the franks-studio plugin
 ```
 
 Add `-g` to install it for every project, or copy this folder into `~/.claude/skills/` (Claude Code) or

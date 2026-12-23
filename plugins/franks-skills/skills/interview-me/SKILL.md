@@ -1,6 +1,7 @@
 ---
 name: interview-me
 description: Interview the user one question at a time about a task until the goal is clear, then hand back one ready-to-paste prompt in the four-part prompting framework (the job, the why, the guardrails, done means). It writes the prompt and does not run it. Use when the user says "interview me", "help me write a prompt", "brief me", "I don't know how to ask for this", or has a big or fuzzy task and wants a strong first prompt before starting.
+disable-model-invocation: true
 ---
 
 # Interview Me

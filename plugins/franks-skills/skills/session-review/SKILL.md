@@ -1,6 +1,7 @@
 ---
 name: session-review
 description: Grade how well the user is using AI in a chat, a Claude Code session or a whole project, against research on what the best AI users do. Scores each of their messages and the overall approach, says exactly what to fix and why, whether they went about it the wrong way entirely, and where they wasted tokens or should have spent more. Use whenever the user asks to grade, review, critique, audit or score their prompts, messages, AI usage, chat, session or project, asks "how could I have done this better", "was this the right approach", "did I waste tokens", "how do I use AI better", or types /session-review, even if they don't say "grade".
+disable-model-invocation: true
 ---
 
 # Session review

@@ -1,6 +1,7 @@
 ---
 name: skill-judge
 description: Proposes 3 (or as many as asked) genuinely different fixes or improvements for an existing skill, then has a fresh-context judge compare them blind against the original on cost, speed and accuracy, and returns one verdict - keep the original, pick one proposal, or combine parts. Use when the user says /skill-judge, asks to improve, fix, optimize or rethink a skill, asks "is there a better way to do this skill", or wants options for a skill weighed against each other.
+disable-model-invocation: true
 ---
 
 # Skill judge

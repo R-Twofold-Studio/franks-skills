@@ -1,6 +1,7 @@
 ---
 name: style-recipe
 description: Extract the visual style of reference images, recreate it, iterate with Frank on what he dislikes, and once he approves save it to his Obsidian vault as a recipe an AI can reproduce. Also reuses saved styles. Use when Frank gives references and asks to study, copy, extract or recreate a style or design, says "make a new one like these", asks to save a style he likes, or asks for something "in my <name> style".
+disable-model-invocation: true
 ---
 
 # Style recipe

@@ -2,6 +2,7 @@
 name: extract-aesthetic
 description: "Frank's leaner fork of charles-extract-aesthetic: extracts a look from real examples (posts, a board, a site), writes a guide an agent follows to make new pieces, and proves it with a cheap Contrast climb, a forced-choice blind Certify and Frank's own 3-minute check, about 4x fewer tokens and built against the regular, averaged look that gives copies away as AI-made. Use instead of charles-extract-aesthetic to extract, recreate or break down a style."
 compatibility: "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames. Google Chrome or Chromium to render pieces made in HTML and to screenshot sites. Proving the essence needs subagents (the Agent tool), and an image model in the session for the look's pictures."
+disable-model-invocation: true
 ---
 
 # Goal

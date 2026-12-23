@@ -1,6 +1,7 @@
 ---
 name: frank-plan
 description: "Turn a project idea Frank describes in chat into a confirmed, build-ready plan for a vibe-coded project (website, web app, Mac app or game) with MVP-first scope, small milestones, a stack decision, architecture, design mockups, a testing plan and repo-ready CLAUDE.md, SPEC and PLAN files for Claude Code. Use whenever Frank says frank-plan, asks to plan, scope or break down a project, says he has an idea for an app, site, tool or game, or is about to start a new project or big feature, even if he never says the word plan."
+disable-model-invocation: true
 ---
 
 # frank-plan

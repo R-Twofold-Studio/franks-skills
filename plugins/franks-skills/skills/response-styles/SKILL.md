@@ -1,6 +1,7 @@
 ---
 name: response-styles
 description: View, tune, research and A/B-compare how the AI responds in each scenario (fixing bugs, explaining, teaching, feedback, brainstorming, decisions, summaries, drafting...). Use whenever the user wants to see their current response styles or preferences per scenario, change or personalize how answers are formatted, try example styles side by side, build a research-backed style preset, or compare an old style against a new one — even if they just say "make your answers better for X", "how do you currently answer Y", "set up how you teach me", or "is the new style actually better".
+disable-model-invocation: true
 ---
 
 # Response styles

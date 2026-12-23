@@ -1,6 +1,7 @@
 ---
 name: "clean-ponytail-board"
 description: "Clean up the ponytail board: refile spare-* and scratch-* sessions and merge renamed projects. Use only when Frank types /clean-ponytail-board or asks to clean up the ponytail board. Claude Code only."
+disable-model-invocation: true
 ---
 
 # Clean ponytail board

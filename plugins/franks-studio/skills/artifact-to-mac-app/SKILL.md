@@ -1,6 +1,7 @@
 ---
 name: artifact-to-mac-app
 description: Turn a Claude artifact into an installable desktop app (Mac/Windows/Linux) with a proper macOS-style app icon. Sets up the desktop capability (if not already), an Install/Open button, a Mac-style window, app menu and Dock badge, and designs the icon following current macOS icon principles, showing 2-3 concepts first. Use whenever the user wants to make an artifact an app, "install it as an app", put it in the Dock, give an artifact or app an icon, or redo an artifact app's icon, even if they don't say "desktop capability".
+disable-model-invocation: true
 ---
 
 # Artifact → Mac app

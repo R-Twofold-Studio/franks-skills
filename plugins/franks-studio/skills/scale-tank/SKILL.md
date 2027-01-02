@@ -136,5 +136,14 @@ Read both images in one turn. Fix the biggest error first. Two rounds is normal;
 ## Worked examples
 `references/m3a1-stuart/` (round turret, bowl mantlet, bogies) and `references/m24-chaffee/` (sloped hull, wide mantlet, torsion bars): each has the spec.py, cast.py and build.py that passed. Copy their structure and helpers (bogies, grilles, idler arm, cupola), never their numbers for another tank.
 
+## Saved tanks
+Tanks that passed are kept in `tanks/` at the top of Frank's `franks-skills` GitHub repo (`STORE` below), never inside this skill: the installed copy is replaced on every update. Use a copy of the repo you can already reach; do not stop the build to get one.
+- **Before step 1**, if `STORE` is reachable: `python3 K/archive.py list STORE`. If this tank is already there, tell Frank, with its score and whether an older version of the skill made it.
+- **After a PASS:** `python3 K/archive.py save T STORE "M24 Chaffee"`. It refuses a tank that did not pass or changed since the last check. It keeps the scripts, the render, the score, links to the photos and a fingerprint of this skill, and rewrites the log `STORE/README.md`. Add any photo link it says is missing.
+- The repo is public. Never add the reference photos or `proof_photos.png` (it contains them). Ask Frank before committing or pushing.
+- No repo within reach: save to `T/tanks` instead, zip it and send it to him.
+- Always send him `tank.blend` too. It is not in the archive.
+- Saved tanks are a record, not worked examples. Never copy numbers from one. Call one marked "older version" that whenever you show it.
+
 ## Report
 Give: the PASS line with held-out median and 90% figures, casting error, published sizes that fail, which version was modelled, what is guessed, and what was not checked. Do not call it "completely accurate"; give the number.

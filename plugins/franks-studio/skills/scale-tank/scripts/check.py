@@ -2,7 +2,7 @@
 each image camera is re-solved from the MODEL's own landmarks, then the miss is measured in inches. HOLDOUT images are the honest score.
 PASS limits: held-out landmarks median <=0.75 in and p90 <=2.5 ; outlines median <=0.75 ; every part group rms <=1.5 ; every PUBLISHED row in tolerance ; castings closed ; landmarks on mesh."""
 import sys,os,json,numpy as np,cv2; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import solve as S; from scipy.spatial import cKDTree
+import solve as S,archive,datetime; from scipy.spatial import cKDTree
 def load(d):
     import bpy; bpy.ops.wm.open_mainfile(filepath=os.path.abspath(d+'/tank.blend')); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); M={}
     for o in bpy.context.scene.objects:
@@ -73,6 +73,7 @@ def grade(sp,d,M,L,show=True,marks=False):
     if CAST and os.path.exists(d+'/cast.json'): why+=['casting: '+x for x in json.load(open(d+'/cast.json')).get('weak',['run castfit.py again'])]
     R=dict(holdout=H,median=np.median(e),p90=np.percentile(e,90),worst_group=worst,outline=np.median(o),published=f'{sum(p[3] for p in pub)}/{len(pub)}',score=round(tot,1)); ok=H and R['median']<=.75 and R['p90']<=2.5 and R['outline']<=.75 and worst<=1.5 and not why and all(p[3] for p in pub) and all(x for _,x in cast) and not off
     if show:
+        json.dump({'pass':bool(ok),'made':str(datetime.date.today()),'skill':archive.fingerprint(),'result':{k:round(float(v),2) if isinstance(v,float) else v for k,v in R.items()},'untrusted':why},open(d+'/result.json','w'))   # archive.py reads this
         print('\n'.join(out)); [print('PUBLISHED',('ok  ' if p[3] else 'FAIL'),p[0],round(p[1],2),'target',p[2]) for p in pub]; print('castings closed',cast or 'NONE NAMED'); print('landmarks off mesh',off or 'none')
         print('rms by part, in:',{g:(round(v,2),f'{n} marks') for g,(v,n) in GM.items()})
         if miss: print('marks with no landmark in the model:',sorted(miss))
